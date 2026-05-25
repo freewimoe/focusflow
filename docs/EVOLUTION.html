@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FocusFlow — Evolution Report</title>
+  <style>
+
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style>
+body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 30px; color: #1a1a2e; line-height: 1.7; font-size: 14px; }
+h1 { font-size: 28px; color: #7c6af7; border-bottom: 3px solid #7c6af7; padding-bottom: 8px; margin-top: 40px; }
+h2 { font-size: 20px; color: #333; margin-top: 36px; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+h3 { font-size: 16px; color: #555; margin-top: 24px; }
+code { background: #f4f0ff; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #7c6af7; }
+pre { background: #1a1a2e; color: #e8e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 12px; line-height: 1.5; }
+pre code { background: none; color: inherit; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 13px; }
+th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
+th { background: #7c6af7; color: white; font-weight: 600; }
+tr:nth-child(even) { background: #f8f6ff; }
+blockquote { border-left: 4px solid #7c6af7; margin: 16px 0; padding: 12px 20px; background: #f8f6ff; }
+strong { color: #1a1a2e; }
+hr { border: none; border-top: 2px solid #e0e0e0; margin: 32px 0; }
+@media print { body { font-size: 11px; padding: 20px; } pre { font-size: 10px; } }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">FocusFlow — Evolution Report</h1>
+</header>
+<h1 id="focusflow-evolution-report">FocusFlow — Evolution Report</h1>
+<h2 id="von-lifestream-zu-focusflow-was-sich-geändert-hat-und-warum">Von
+LIFESTREAM zu FocusFlow: Was sich geändert hat und warum</h2>
+<hr />
+<h3 id="vorwort">Vorwort</h3>
+<p>Dieses Dokument zeigt Schritt für Schritt, wie aus einer
+funktionierenden Single-File-App (LIFESTREAM) eine moderne,
+installierbare Progressive Web App (FocusFlow) wurde. Nicht weil
+LIFESTREAM schlecht war — sondern weil jedes Projekt eine nächste Stufe
+hat.</p>
+<p>Wenn du das hier liest, nimm dir Zeit. Jeder einzelne Punkt ist eine
+Lektion, die du in jedem zukünftigen Projekt wieder brauchen wirst.</p>
+<hr />
+<h2 id="architektur-vom-monolith-zum-modul">1. Architektur — Vom
+Monolith zum Modul</h2>
+<h3 id="vorher-eine-datei-1.400-zeilen">Vorher: Eine Datei, 1.400
+Zeilen</h3>
+<p>LIFESTREAM war eine einzige HTML-Datei. HTML, CSS und JavaScript —
+alles zusammen. Das funktioniert für einen Prototypen. Aber sobald du
+etwas ändern willst, scrollst du durch hunderte Zeilen und suchst die
+richtige Stelle.</p>
+<pre><code>personal-data-logger.html     ← 1.400 Zeilen, alles drin</code></pre>
+<p><strong>Das Problem:</strong> Wenn du den Timer änderst, kannst du
+versehentlich das Dashboard kaputt machen. Es gibt keine Grenzen
+zwischen den Teilen. Alles kann alles anfassen.</p>
+<h3 id="nachher-jede-datei-hat-genau-eine-aufgabe">Nachher: Jede Datei
+hat genau eine Aufgabe</h3>
+<pre><code>src/
+├── main.tsx                   ← Einstiegspunkt (10 Zeilen)
+├── App.tsx                    ← Navigation + Layout (70 Zeilen)
+├── index.css                  ← Alle Styles, sauber sortiert
+├── lib/
+│   └── db.ts                  ← Datenbank-Logik + Typen (150 Zeilen)
+└── components/
+    ├── Dashboard.tsx           ← Dashboard-Seite
+    ├── Timer.tsx               ← Session Tracker
+    ├── ActivityLog.tsx         ← Verlaufsansicht
+    └── Insights.tsx            ← Analysen + Empfehlungen</code></pre>
+<p><strong>Warum das besser ist:</strong> - Du kannst den Timer
+bearbeiten, ohne das Dashboard zu berühren - Neue Features = neue Datei.
+Kein Risiko für bestehenden Code - Mehrere Leute können gleichzeitig an
+verschiedenen Dateien arbeiten - Du findest sofort, wo etwas ist — der
+Dateiname sagt es dir</p>
+<p><strong>Faustregel:</strong> Wenn eine Datei mehr als 300 Zeilen hat,
+hat sie wahrscheinlich zu viele Aufgaben.</p>
+<hr />
+<h2 id="typescript-statt-javascript-fehler-finden-bevor-sie-passieren">2.
+TypeScript statt JavaScript — Fehler finden, bevor sie passieren</h2>
+<h3 id="vorher-reines-javascript">Vorher: Reines JavaScript</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">addLogEntry</span>(entry) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  state<span class="op">.</span><span class="at">log</span><span class="op">.</span><span class="fu">unshift</span>(entry)<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Was ist &quot;entry&quot;? Welche Felder hat es?</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Niemand weiß es, bis es crasht.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>In JavaScript kannst du jederzeit <code>entry.bla</code> schreiben
+und niemand beschwert sich — bis der User die App öffnet und einen
+Fehler bekommt.</p>
+<h3 id="nachher-typescript-der-compiler-ist-dein-freund">Nachher:
+TypeScript — der Compiler ist dein Freund</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// FocusFlow</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">export type</span> SessionType <span class="op">=</span> <span class="st">&#39;study&#39;</span> <span class="op">|</span> <span class="st">&#39;work&#39;</span> <span class="op">|</span> <span class="st">&#39;focus&#39;</span> <span class="op">|</span> <span class="st">&#39;break&#39;</span> <span class="op">|</span> <span class="st">&#39;distraction&#39;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">interface</span> Session {</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  id<span class="op">?:</span> <span class="dt">number</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  type<span class="op">:</span> SessionType        <span class="co">// Nur diese 5 Werte erlaubt</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  task<span class="op">:</span> <span class="dt">string</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  duration<span class="op">:</span> <span class="dt">number</span>         <span class="co">// in Sekunden</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  goalDuration<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  startedAt<span class="op">:</span> <span class="bu">Date</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  endedAt<span class="op">:</span> <span class="bu">Date</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  date<span class="op">:</span> <span class="dt">string</span>             <span class="co">// &#39;YYYY-MM-DD&#39;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Was das bringt:</strong> - Schreibst du
+<code>type: &#39;studdy&#39;</code> (Tippfehler) → roter Fehler, sofort, im
+Editor - Vergisst du ein Pflichtfeld → roter Fehler - Übergibst du einen
+String wo eine Zahl erwartet wird → roter Fehler - Der Editor gibt dir
+Autocomplete für alle Felder</p>
+<p><strong>TypeScript zwingt dich, vorher nachzudenken.</strong> Das
+fühlt sich anfangs langsamer an. Aber du sparst dir hunderte Minuten
+Debugging. Profis tippen nicht schneller — sie debuggen weniger.</p>
+<hr />
+<h2 id="datenspeicherung-localstorage-vs.-indexeddb">3. Datenspeicherung
+— localStorage vs. IndexedDB</h2>
+<h3 id="vorher-localstorage">Vorher: localStorage</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">saveState</span>() {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  localStorage<span class="op">.</span><span class="fu">setItem</span>(<span class="st">&#39;lifestream_data&#39;</span><span class="op">,</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">log</span><span class="op">:</span> state<span class="op">.</span><span class="at">log</span><span class="op">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">appUsage</span><span class="op">:</span> state<span class="op">.</span><span class="at">appUsage</span><span class="op">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">settings</span><span class="op">:</span> state<span class="op">.</span><span class="at">settings</span><span class="op">,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">streak</span><span class="op">:</span> state<span class="op">.</span><span class="at">streak</span><span class="op">,</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">heatmapData</span><span class="op">:</span> state<span class="op">.</span><span class="at">heatmapData</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  }))<span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Die Probleme mit localStorage:</strong></p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache leeren</td>
+<td>Alle Daten weg. Für immer.</td>
+</tr>
+<tr>
+<td>Speicherlimit</td>
+<td>~5 MB. Nach ein paar Wochen Tracking voll.</td>
+</tr>
+<tr>
+<td>Alles auf einmal</td>
+<td>Bei jedem Speichern wird ALLES serialisiert und geschrieben</td>
+</tr>
+<tr>
+<td>Keine Struktur</td>
+<td>Alles ist ein einziger JSON-Blob</td>
+</tr>
+<tr>
+<td>Kein Query</td>
+<td>Du willst “alle Sessions von letzter Woche”? Du musst alles laden
+und filtern</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nachher-indexeddb-mit-dexie.js">Nachher: IndexedDB mit
+Dexie.js</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// FocusFlow</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> FocusFlowDB <span class="kw">extends</span> Dexie {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  sessions<span class="op">!:</span> EntityTable<span class="op">&lt;</span>Session<span class="op">,</span> <span class="st">&#39;id&#39;</span><span class="op">&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  dailyStats<span class="op">!:</span> EntityTable<span class="op">&lt;</span>DailyStat<span class="op">,</span> <span class="st">&#39;date&#39;</span><span class="op">&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  settings<span class="op">!:</span> EntityTable<span class="op">&lt;</span>UserSettings<span class="op">,</span> <span class="st">&#39;id&#39;</span><span class="op">&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">constructor</span>() {</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">super</span>(<span class="st">&#39;focusflow&#39;</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">this</span><span class="op">.</span><span class="fu">version</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">stores</span>({</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>      sessions<span class="op">:</span> <span class="st">&#39;++id, type, date, startedAt&#39;</span><span class="op">,</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>      dailyStats<span class="op">:</span> <span class="st">&#39;date&#39;</span><span class="op">,</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>      settings<span class="op">:</span> <span class="st">&#39;id&#39;</span><span class="op">,</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Was IndexedDB besser macht:</strong></p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 31%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>localStorage</th>
+<th>IndexedDB (Dexie)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speicher</td>
+<td>~5 MB</td>
+<td>Hunderte MB</td>
+</tr>
+<tr>
+<td>Struktur</td>
+<td>Ein JSON-Blob</td>
+<td>Echte Tabellen mit Indices</td>
+</tr>
+<tr>
+<td>Queries</td>
+<td>Unmöglich</td>
+<td><code>db.sessions.where(&#39;date&#39;).equals(&#39;2026-05-25&#39;)</code></td>
+</tr>
+<tr>
+<td>Cache leeren</td>
+<td>Daten weg</td>
+<td>Daten bleiben (separater Storage)</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Blockiert UI</td>
+<td>Asynchron, blockiert nichts</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Keines</td>
+<td>Versioniert, migrierbar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dexie.js</strong> ist ein Wrapper um IndexedDB. Ohne Dexie
+müsstest du direkt mit der IndexedDB-API arbeiten — das ist extrem
+verbose und fehleranfällig. Dexie macht es so einfach wie ein ORM.</p>
+<p><strong>Das Entscheidende:</strong> Wenn ein User nach 3 Monaten
+seinen Browser-Cache leert, verliert er mit localStorage alles. Mit
+IndexedDB nicht.</p>
+<hr />
+<h2 id="reactive-state-globales-objekt-vs.-react-hooks">4. Reactive
+State — Globales Objekt vs. React Hooks</h2>
+<h3 id="vorher-ein-globales-state-objekt">Vorher: Ein globales
+<code>state</code>-Objekt</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> state <span class="op">=</span> {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">log</span><span class="op">:</span> []<span class="op">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">appUsage</span><span class="op">:</span> []<span class="op">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">settings</span><span class="op">:</span> { <span class="dt">studyGoal</span><span class="op">:</span> <span class="dv">120</span><span class="op">,</span> <span class="dt">focusGoal</span><span class="op">:</span> <span class="dv">90</span><span class="op">,</span> <span class="op">...</span> }<span class="op">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">streak</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">timerInterval</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">timerSeconds</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">timerRunning</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">timerPaused</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">currentSession</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">heatmapData</span><span class="op">:</span> <span class="kw">new</span> <span class="bu">Array</span>(<span class="dv">24</span>)<span class="op">.</span><span class="fu">fill</span>(<span class="kw">null</span>)<span class="op">.</span><span class="fu">map</span>(<span class="op">...</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p>Jede Funktion greift direkt auf <code>state</code> zu. Jede Funktion
+kann alles ändern. Und nach jeder Änderung musst du manuell
+<code>refreshAll()</code> aufrufen, damit die UI sich aktualisiert.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">refreshAll</span>() {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">renderDashboard</span>()<span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">renderActivityLog</span>()<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">renderAppsPanel</span>()<span class="op">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">renderHeatmap</span>()<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">renderWeeklyStreak</span>()<span class="op">;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">renderRecentSessions</span>()<span class="op">;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Das Problem:</strong> Du renderst ALLES neu, auch wenn sich
+nur eine Zahl geändert hat. Und wenn du vergisst,
+<code>refreshAll()</code> aufzurufen, ist die UI out-of-sync.</p>
+<h3 id="nachher-react-dexie-live-queries">Nachher: React + Dexie Live
+Queries</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// FocusFlow — Dashboard.tsx</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> todayStats <span class="op">=</span> <span class="fu">useLiveQuery</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  () <span class="kw">=&gt;</span> db<span class="op">.</span><span class="at">dailyStats</span><span class="op">.</span><span class="fu">get</span>(<span class="fu">todayKey</span>())<span class="op">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  []<span class="op">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p><strong>Was hier passiert:</strong> 1. <code>useLiveQuery</code>
+beobachtet die Datenbank 2. Ändert sich etwas in <code>dailyStats</code>
+→ React rendert automatisch nur dieses Component 3. Du musst nie manuell
+“refresh” aufrufen 4. Nur die betroffenen Teile der UI aktualisieren
+sich — nicht alles</p>
+<p><strong>Das ist der Kernunterschied zwischen imperativer und
+deklarativer Programmierung:</strong> - <strong>Imperativ
+(LIFESTREAM):</strong> “Wenn sich Daten ändern, ruf diese 6 Funktionen
+auf” - <strong>Deklarativ (FocusFlow):</strong> “Dieses Component zeigt
+diese Daten an” → React kümmert sich um den Rest</p>
+<hr />
+<h2 id="timer-vom-einfachen-counter-zum-pomodoro-system">5. Timer — Vom
+einfachen Counter zum Pomodoro-System</h2>
+<h3 id="vorher-interval-basierter-counter">Vorher: Interval-basierter
+Counter</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>state<span class="op">.</span><span class="at">timerInterval</span> <span class="op">=</span> <span class="pp">setInterval</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>state<span class="op">.</span><span class="at">timerRunning</span>) <span class="cf">return</span><span class="op">;</span>  <span class="co">// ← Läuft weiter, prüft nur ein Flag</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  state<span class="op">.</span><span class="at">timerSeconds</span><span class="op">++;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">updateTimerDisplay</span>()<span class="op">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">updateGoalRing</span>()<span class="op">;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> <span class="dv">1000</span>)<span class="op">;</span></span></code></pre></div>
+<p><strong>Probleme:</strong> - Das Interval läuft immer, auch wenn
+pausiert — verschwendet CPU - Keine Preset-Auswahl (immer manuell
+Minuten eingeben) - Timer-Display ist reiner Text - Goal-Progress als
+CSS <code>conic-gradient</code> (ruckelt, schwer zu animieren)</p>
+<h3 id="nachher-sauberer-timer-mit-svg-progress-ring">Nachher: Sauberer
+Timer mit SVG Progress Ring</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// FocusFlow — Timer.tsx</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> startTimer <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (paused) {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">setRunning</span>(<span class="kw">true</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">setPaused</span>(<span class="kw">false</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    intervalRef<span class="op">.</span><span class="at">current</span> <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="fu">setInterval</span>(tick<span class="op">,</span> <span class="dv">1000</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setElapsed</span>(<span class="dv">0</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setRunning</span>(<span class="kw">true</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  startTimeRef<span class="op">.</span><span class="at">current</span> <span class="op">=</span> <span class="kw">new</span> <span class="bu">Date</span>()</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  intervalRef<span class="op">.</span><span class="at">current</span> <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="fu">setInterval</span>(tick<span class="op">,</span> <span class="dv">1000</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Verbesserungen im Detail:</strong></p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>LIFESTREAM</th>
+<th>FocusFlow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Text <code>00:00:00</code></td>
+<td>SVG-Ring mit animiertem Progress</td>
+</tr>
+<tr>
+<td>Presets</td>
+<td>Manuell (Zahl eingeben)</td>
+<td>One-Tap: 15m, 25m, 45m, 60m, 90m</td>
+</tr>
+<tr>
+<td>Kategorien</td>
+<td>Dropdown-Menü</td>
+<td>Pill-Buttons (schneller)</td>
+</tr>
+<tr>
+<td>Goal erreicht</td>
+<td>Text “Goal reached!”</td>
+<td>Ring wird grün + Text ändert sich</td>
+</tr>
+<tr>
+<td>Pause/Resume</td>
+<td>Interval läuft weiter</td>
+<td>Interval wird gestoppt und neu gestartet</td>
+</tr>
+<tr>
+<td>Minimum-Dauer</td>
+<td>10 Sekunden</td>
+<td>30 Sekunden (realistischer)</td>
+</tr>
+<tr>
+<td>Speichern</td>
+<td>Manuell <code>addLogEntry()</code></td>
+<td>Automatisch in IndexedDB mit Timestamps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Der SVG Progress Ring:</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> radius <span class="op">=</span> <span class="dv">70</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> circumference <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="cn">PI</span> <span class="op">*</span> radius</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> strokeOffset <span class="op">=</span> circumference <span class="op">-</span> (circumference <span class="op">*</span> pct <span class="op">/</span> <span class="dv">100</span>)</span></code></pre></div>
+<p>Das ist Mathematik, kein CSS-Hack. <code>stroke-dasharray</code> und
+<code>stroke-dashoffset</code> auf einem SVG-Kreis — die sauberste Art,
+einen kreisförmigen Fortschritt zu zeigen. Funktioniert auf jedem Gerät,
+jeder Auflösung, ohne Rendering-Probleme.</p>
+<hr />
+<h2 id="streak-berechnung-fake-vs.-echt">6. Streak-Berechnung — Fake
+vs. Echt</h2>
+<h3 id="vorher-immer-mindestens-1">Vorher: Immer mindestens 1</h3>
+<div class="sourceCode" id="cb13"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">updateStreak</span>() {</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  state<span class="op">.</span><span class="at">streak</span> <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(state<span class="op">.</span><span class="at">streak</span><span class="op">,</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Das war&#39;s. Kein Datum, keine Logik.</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Einmal eine Session → Streak 1 für immer.</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Das ist kein Streak. Das ist eine Konstante.</p>
+<h3 id="nachher-echte-datum-basierte-berechnung">Nachher: Echte
+Datum-basierte Berechnung</h3>
+<div class="sourceCode" id="cb14"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">// FocusFlow — db.ts</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">async</span> <span class="kw">function</span> <span class="fu">calculateStreak</span>()<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">number</span><span class="op">&gt;</span> {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> stats <span class="op">=</span> <span class="cf">await</span> db<span class="op">.</span><span class="at">dailyStats</span><span class="op">.</span><span class="fu">orderBy</span>(<span class="st">&#39;date&#39;</span>)<span class="op">.</span><span class="fu">reverse</span>()<span class="op">.</span><span class="fu">toArray</span>()</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (stats<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> streak <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> today <span class="op">=</span> <span class="kw">new</span> <span class="bu">Date</span>()</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  today<span class="op">.</span><span class="fu">setHours</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> stats<span class="op">.</span><span class="at">length</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> expected <span class="op">=</span> <span class="kw">new</span> <span class="bu">Date</span>(today)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    expected<span class="op">.</span><span class="fu">setDate</span>(expected<span class="op">.</span><span class="fu">getDate</span>() <span class="op">-</span> i)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> expectedKey <span class="op">=</span> expected<span class="op">.</span><span class="fu">toISOString</span>()<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">10</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (stats<span class="op">.</span><span class="fu">find</span>(s <span class="kw">=&gt;</span> s<span class="op">.</span><span class="at">date</span> <span class="op">===</span> expectedKey)) {</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>      streak<span class="op">++</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span>   <span class="co">// ← Lücke gefunden → Streak bricht ab</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> streak</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Die Logik:</strong> 1. Nimm heute als Startpunkt 2. Geh Tag
+für Tag zurück 3. Gibt es für jeden Tag einen Eintrag in
+<code>dailyStats</code>? 4. Ja → Streak +1, weiter zurück 5. Nein →
+Stop, Streak ist fertig</p>
+<p><strong>Warum das wichtig ist:</strong> Ein Streak, den man nicht
+verlieren kann, motiviert niemanden. Der Wert eines Streaks liegt genau
+darin, dass er brechen kann.</p>
+<hr />
+<h2 id="insights-ifelse-regeln-vs.-kontextuelles-system">7. Insights —
+if/else-Regeln vs. kontextuelles System</h2>
+<h3 id="vorher-5-hardcodierte-checks">Vorher: 5 hardcodierte Checks</h3>
+<div class="sourceCode" id="cb15"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (focusPct <span class="op">&gt;=</span> <span class="dv">70</span>) insights<span class="op">.</span><span class="fu">push</span>({ <span class="dt">emoji</span><span class="op">:</span> <span class="st">&#39;🔥&#39;</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">&#39;Exceptional Focus Today&#39;</span><span class="op">,</span> <span class="op">...</span> })<span class="op">;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> (focusPct <span class="op">&gt;=</span> <span class="dv">50</span>) insights<span class="op">.</span><span class="fu">push</span>({ <span class="dt">emoji</span><span class="op">:</span> <span class="st">&#39;📈&#39;</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">&#39;Good Focus Ratio&#39;</span><span class="op">,</span> <span class="op">...</span> })<span class="op">;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> insights<span class="op">.</span><span class="fu">push</span>({ <span class="dt">emoji</span><span class="op">:</span> <span class="st">&#39;⚠️&#39;</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">&#39;Focus Needs Attention&#39;</span><span class="op">,</span> <span class="op">...</span> })<span class="op">;</span></span></code></pre></div>
+<p>Immer dieselben Insights. Kein Vergleich mit gestern. Kein Trend.</p>
+<h3 id="nachher-8-kontextuelle-insights-mit-trend-analyse">Nachher: 8+
+kontextuelle Insights mit Trend-Analyse</h3>
+<p>FocusFlow generiert Insights basierend auf:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 41%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th>Insight</th>
+<th>Was es analysiert</th>
+<th>Warum es hilft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus Quality</td>
+<td>% produktive Zeit heute</td>
+<td>Grundlegende Selbsteinschätzung</td>
+</tr>
+<tr>
+<td>Distraction Check</td>
+<td>Minuten vs. persönliches Limit</td>
+<td>Warnung bei Überschreitung</td>
+</tr>
+<tr>
+<td>Study Goal Progress</td>
+<td>Minuten vs. Tagesziel</td>
+<td>Motivation zum Weiterarbeiten</td>
+</tr>
+<tr>
+<td>Break Reminder</td>
+<td>Keine Pause bei &gt;60min</td>
+<td>Gesundheit + kognitive Performance</td>
+</tr>
+<tr>
+<td>Streak Status</td>
+<td>Tage in Folge</td>
+<td>Konsistenz-Motivation</td>
+</tr>
+<tr>
+<td>Trend vs. Yesterday</td>
+<td>Heute vs. gestern (±%)</td>
+<td>Richtung erkennen</td>
+</tr>
+<tr>
+<td>Peak Hour</td>
+<td>Produktivste Stunde</td>
+<td>Zeitmanagement optimieren</td>
+</tr>
+<tr>
+<td>Longest Session</td>
+<td>Längste ununterbrochene Session</td>
+<td>Deep Work erkennen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Der Unterschied:</strong> LIFESTREAM sagt dir “Du hast 60%
+Focus”. FocusFlow sagt dir “Du hast 15% mehr als gestern, deine
+produktivste Stunde ist 14:00, und du bist 20 Minuten von deinem
+Tagesziel entfernt.”</p>
+<hr />
+<h2 id="tages-handling-die-unsichtbare-zeitbombe">8. Tages-Handling —
+Die unsichtbare Zeitbombe</h2>
+<h3 id="vorher-kein-konzept-von-heute">Vorher: Kein Konzept von
+“heute”</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">// LIFESTREAM</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>state<span class="op">.</span><span class="at">heatmapData</span> <span class="op">=</span> <span class="kw">new</span> <span class="bu">Array</span>(<span class="dv">24</span>)<span class="op">.</span><span class="fu">fill</span>(<span class="kw">null</span>)<span class="op">.</span><span class="fu">map</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  () <span class="kw">=&gt;</span> ({ <span class="dt">study</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">focus</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">distraction</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">break</span><span class="op">:</span> <span class="dv">0</span> })</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span></code></pre></div>
+<p>Diese Heatmap wird nie zurückgesetzt. Session von Montag und Session
+von Freitag landen im selben Array. Nach einer Woche ist die Heatmap ein
+Durchschnitt von allem — und zeigt nichts Nützliches mehr.</p>
+<p>Außerdem: <code>state.log</code> wächst endlos. Keine Gruppierung
+nach Tag. Kein “gestern vs. heute”.</p>
+<h3 id="nachher-jeder-tag-hat-seinen-eigenen-datensatz">Nachher: Jeder
+Tag hat seinen eigenen Datensatz</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">// FocusFlow — db.ts</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">interface</span> DailyStat {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  date<span class="op">:</span> <span class="dt">string</span>            <span class="co">// &#39;YYYY-MM-DD&#39; — der Primary Key</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  totalStudy<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  totalFocus<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  totalBreak<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  totalDistraction<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  sessionCount<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  longestSession<span class="op">:</span> <span class="dt">number</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">todayKey</span>()<span class="op">:</span> <span class="dt">string</span> {</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Date</span>()<span class="op">.</span><span class="fu">toISOString</span>()<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">10</span>)  <span class="co">// &#39;2026-05-25&#39;</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Jede Session bekommt ein <code>date</code>-Feld.</strong>
+Damit kann die App: - Heute von gestern unterscheiden - Die Heatmap nur
+für heute zeigen - Einen 7-Tage-Trend berechnen - Streaks berechnen -
+Sessions nach Tag gruppieren im Log</p>
+<p><strong>Das ist ein fundamentales Konzept:</strong> Zeitreihen-Daten
+brauchen immer einen Zeitschlüssel.</p>
+<hr />
+<h2 id="mobile-first-responsive-vs.-pwa">9. Mobile-First — Responsive
+vs. PWA</h2>
+<h3 id="vorher-desktop-first-mit-responsive-fallback">Vorher:
+Desktop-first mit Responsive Fallback</h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* LIFESTREAM */</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">max-width</span><span class="ch">:</span> <span class="dv">900</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.grid-4</span> { <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="fu">repeat(</span><span class="dv">2</span><span class="op">,</span><span class="dv">1</span><span class="dt">fr</span><span class="fu">)</span><span class="op">;</span> }</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.grid-3</span> { <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">fr</span> <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span> }</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  header { <span class="kw">padding</span><span class="ch">:</span> <span class="dv">16</span><span class="dt">px</span> <span class="dv">20</span><span class="dt">px</span><span class="op">;</span> }</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Das Design wurde für Desktop gebaut und dann per Media Query für
+Mobile angepasst. Tab-Navigation oben (Desktop-Pattern). Keine
+Touch-Optimierung.</p>
+<h3 id="nachher-mobile-first-mit-pwa-features">Nachher: Mobile-first mit
+PWA-Features</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* FocusFlow */</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.page-content</span> {</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">16</span><span class="dt">px</span> <span class="dv">16</span><span class="dt">px</span> <span class="fu">calc(</span><span class="dv">80</span><span class="dt">px</span> <span class="op">+</span> <span class="fu">var(</span><span class="va">--safe-bottom</span><span class="fu">))</span><span class="op">;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">max-width</span><span class="ch">:</span> <span class="dv">600</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">width</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">%</span><span class="op">;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin</span><span class="ch">:</span> <span class="dv">0</span> <span class="bu">auto</span><span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Was “Mobile-first” konkret bedeutet:</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 44%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>Desktop-first (LIFESTREAM)</th>
+<th>Mobile-first (FocusFlow)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td>Tab-Bar oben</td>
+<td>Bottom Nav (Daumen-Zone)</td>
+</tr>
+<tr>
+<td>Touch-Targets</td>
+<td>Kleine Buttons</td>
+<td>Min. 44px Tap-Areas</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>4-Spalten-Grid</td>
+<td>2-Spalten, scrollbar</td>
+</tr>
+<tr>
+<td>Safe Areas</td>
+<td>Nicht berücksichtigt</td>
+<td><code>env(safe-area-inset-bottom)</code> für Notch</td>
+</tr>
+<tr>
+<td>Installierbar</td>
+<td>Nein</td>
+<td>PWA Manifest + Service Worker</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>Nein</td>
+<td>Workbox precaching</td>
+</tr>
+<tr>
+<td>Viewport</td>
+<td>Standard</td>
+<td><code>maximum-scale=1.0, user-scalable=no</code></td>
+</tr>
+<tr>
+<td>App-Gefühl</td>
+<td>Website</td>
+<td><code>display: standalone</code> (keine Browser-UI)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Der entscheidende Satz:</strong> Deine User sind Studenten.
+Die sitzen nicht am Desktop. Die sind in der Bahn, in der Bibliothek,
+zwischen Vorlesungen. Mobile ist nicht “auch” — Mobile ist “zuerst”.</p>
+<hr />
+<h2 id="pwa-was-das-überhaupt-ist">10. PWA — Was das überhaupt ist</h2>
+<p>PWA steht für Progressive Web App. Es ist eine Website, die sich wie
+eine native App verhält.</p>
+<h3 id="was-focusflow-als-pwa-kann">Was FocusFlow als PWA kann:</h3>
+<ol type="1">
+<li><strong>Installierbar</strong> — “Zum Homescreen hinzufügen” auf
+iOS/Android</li>
+<li><strong>Offline-fähig</strong> — Service Worker cached alle
+Assets</li>
+<li><strong>App-Icon</strong> — Eigenes Icon auf dem Homescreen</li>
+<li><strong>Standalone</strong> — Keine Browser-Leiste sichtbar</li>
+<li><strong>Automatische Updates</strong> — Bei neuem Deploy
+aktualisiert sich die App selbst</li>
+</ol>
+<h3 id="die-technischen-bausteine">Die technischen Bausteine:</h3>
+<pre><code>manifest.webmanifest     ← Name, Icons, Farben, Display-Modus
+sw.js                    ← Service Worker (von Workbox generiert)
+registerSW.js            ← Registriert den Service Worker</code></pre>
+<p>Diese drei Dateien werden von <code>vite-plugin-pwa</code>
+automatisch generiert. Du musst sie nicht selbst schreiben.</p>
+<h3 id="deployment-pipeline">Deployment-Pipeline:</h3>
+<pre><code>Du pushst Code → GitHub Actions baut die App → GitHub Pages hostet sie
+                                                        ↓
+                              User öffnet URL → installiert auf Homescreen</code></pre>
+<p>Kein App Store. Kein Review-Prozess. Kein Apple Developer Account
+(99$/Jahr). Push → Live.</p>
+<hr />
+<h2 id="build-system-kein-build-vs.-vite">11. Build-System — Kein Build
+vs. Vite</h2>
+<h3 id="vorher-kein-build">Vorher: Kein Build</h3>
+<p>Du öffnest <code>personal-data-logger.html</code> im Browser. Fertig.
+Das ist der Vorteil einer Single-File-App — null Tooling.</p>
+<p>Aber: Google Fonts werden bei jedem Seitenaufruf vom CDN geladen.
+Kein Minifying. Kein Tree-Shaking. Kein Code-Splitting.</p>
+<h3 id="nachher-vite-build-pipeline">Nachher: Vite Build Pipeline</h3>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Ergebnis:</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="ex">dist/</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> index.html              0.92 kB</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> manifest.webmanifest    0.55 kB</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> registerSW.js           0.15 kB</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sw.js                   <span class="er">(</span><span class="ex">Service</span> Worker<span class="kw">)</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> assets/</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── index-xxx.css       7.77 kB  <span class="er">(</span><span class="ex">gzip:</span> 2.28 kB<span class="kw">)</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── index-xxx.js      309.43 kB  <span class="er">(</span><span class="ex">gzip:</span> 97.91 kB<span class="kw">)</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> favicon.svg</span></code></pre></div>
+<p><strong>Was Vite beim Build tut:</strong></p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 44%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Was passiert</th>
+<th>Warum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript → JavaScript</td>
+<td><code>.tsx</code> wird zu <code>.js</code> kompiliert</td>
+<td>Browser versteht kein TypeScript</td>
+</tr>
+<tr>
+<td>Bundling</td>
+<td>Alle Imports werden zu einer Datei</td>
+<td>Weniger HTTP-Requests</td>
+</tr>
+<tr>
+<td>Tree-Shaking</td>
+<td>Ungenutzter Code wird entfernt</td>
+<td>Kleinere Datei</td>
+</tr>
+<tr>
+<td>Minifying</td>
+<td>Variablennamen werden gekürzt</td>
+<td>Noch kleinere Datei</td>
+</tr>
+<tr>
+<td>CSS Processing</td>
+<td>CSS wird optimiert und gebündelt</td>
+<td>Ein Request statt viele</td>
+</tr>
+<tr>
+<td>Asset Hashing</td>
+<td><code>index-Bq0YoAJx.js</code></td>
+<td>Cache-Busting: neuer Hash = neuer Code</td>
+</tr>
+<tr>
+<td>PWA Generation</td>
+<td>Service Worker + Manifest</td>
+<td>Offline-Fähigkeit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Das Resultat:</strong> 97.91 kB gzip für die gesamte App. Das
+lädt in unter 1 Sekunde, auch auf 3G.</p>
+<hr />
+<h2 id="code-qualität-im-detail-15-konkrete-verbesserungen">12.
+Code-Qualität im Detail — 15 konkrete Verbesserungen</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>LIFESTREAM</th>
+<th>FocusFlow</th>
+<th>Warum besser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Inline onclick=“…”</td>
+<td>React Event Handler</td>
+<td>Trennung von HTML und Logik</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>document.getElementById()</code></td>
+<td>React State + JSX</td>
+<td>Kein manuelles DOM-Manipulation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>String-Concatenation für HTML</td>
+<td>JSX Templates</td>
+<td>Syntax-Highlighting, Typsicherheit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Globaler mutable State</td>
+<td>Component-lokaler State</td>
+<td>Keine unerwarteten Seiteneffekte</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>setInterval</code> läuft immer</td>
+<td><code>useRef</code> + Cleanup</td>
+<td>Kein Memory Leak</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>try {} catch(e) {}</code> (leer)</td>
+<td>Dexie Error Handling</td>
+<td>Fehler werden nicht verschluckt</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>confirm()</code> für Dialoge</td>
+<td>React-basierte Bestätigung</td>
+<td>Bessere UX, nicht blockierend</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Hardcodierte Farben</td>
+<td>CSS Custom Properties</td>
+<td>Theme-Änderung an einer Stelle</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Google Fonts extern</td>
+<td>System Fonts</td>
+<td>Schnellerer Load, kein externes CDN</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Minuten als Einheit</td>
+<td>Sekunden als Einheit</td>
+<td>Präzisere Berechnung, Display formatiert</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>event.target</code> in onclick</td>
+<td>Explizite Props</td>
+<td>Kein implizites Event-Objekt</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>innerHTML = ...</code></td>
+<td>React Virtual DOM</td>
+<td>Kein XSS-Risiko, bessere Performance</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Alles in einem Namespace</td>
+<td>ES Modules mit Import/Export</td>
+<td>Keine Namenskollisionen</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Keine Typen</td>
+<td>TypeScript Interfaces</td>
+<td>Dokumentation + Fehlererkennung</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>alert()</code> für Feedback</td>
+<td>Custom Notification Component</td>
+<td>Nicht-blockierend, besser gestylt</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deployment-lokal-vs.-global">13. Deployment — Lokal
+vs. Global</h2>
+<h3 id="vorher-eine-datei-auf-deinem-rechner">Vorher: Eine Datei auf
+deinem Rechner</h3>
+<p>Um LIFESTREAM zu teilen, musst du die HTML-Datei per USB-Stick,
+E-Mail oder Cloud-Drive weitergeben. Jede Version ist ein separates
+File. Keine Updates — jeder hat seine eigene Kopie.</p>
+<h3 id="nachher-github-github-pages-automatisch-live">Nachher: GitHub →
+GitHub Pages → automatisch live</h3>
+<pre><code>git push origin main</code></pre>
+<p>Das ist alles. 60 Sekunden später ist die neue Version live
+unter:</p>
+<p><strong>https://freewimoe.github.io/focusflow/</strong></p>
+<p>Der GitHub Actions Workflow (<code>deploy.yml</code>) macht
+automatisch: 1. Code auschecken 2. Node.js installieren 3.
+<code>npm ci</code> (Dependencies installieren) 4.
+<code>npm run build</code> (TypeScript kompilieren, bundeln, PWA
+generieren) 5. Build-Ergebnis auf GitHub Pages deployen</p>
+<p><strong>Jeder mit der URL hat immer die neueste Version.</strong>
+Kein manuelles Update. Kein “Hast du die neue Datei?”</p>
+<hr />
+<h2 id="was-gleich-geblieben-ist-und-warum">14. Was gleich geblieben ist
+(und warum)</h2>
+<p>Nicht alles wurde geändert. Manche Entscheidungen von LIFESTREAM
+waren gut:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr>
+<th>Was</th>
+<th>Warum beibehalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dark Theme</td>
+<td>Augenschonend, modern, passt zum Kontext</td>
+</tr>
+<tr>
+<td>Farbpalette (Purple/Green/Red)</td>
+<td>Funktioniert gut für Kategorien</td>
+</tr>
+<tr>
+<td>Session-Typen (Study/Work/Focus/Break/Distraction)</td>
+<td>Deckt die relevanten Kategorien ab</td>
+</tr>
+<tr>
+<td>Heatmap-Konzept</td>
+<td>Gute Visualisierung für Tagesaktivität</td>
+</tr>
+<tr>
+<td>Streak-Konzept</td>
+<td>Starker Motivator</td>
+</tr>
+<tr>
+<td>100% lokal, keine Cloud</td>
+<td>Privatsphäre ist wichtig für Studenten</td>
+</tr>
+<tr>
+<td>Manuelles Tracking</td>
+<td>Ehrlich: automatisches App-Tracking ist auf Mobile nicht möglich
+ohne native App</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wichtige Lektion:</strong> Nicht alles muss geändert werden.
+Gute Ideen erkennen und beibehalten ist genauso wichtig wie Probleme
+finden und lösen.</p>
+<hr />
+<h2 id="nächste-schritte-phase-2">15. Nächste Schritte — Phase 2</h2>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 35%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Beschreibung</th>
+<th>Schwierigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baserow Sync</td>
+<td>Online-Backup + Multi-Device über REST API</td>
+<td>Mittel</td>
+</tr>
+<tr>
+<td>Settings Page</td>
+<td>Goals konfigurierbar (Tagesziel, Limits)</td>
+<td>Einfach</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>“What are you doing right now?” Push-Reminders</td>
+<td>Mittel</td>
+</tr>
+<tr>
+<td>Gamification</td>
+<td>XP-System, Level, Badges, Achievements</td>
+<td>Aufwändig</td>
+</tr>
+<tr>
+<td>Data Import</td>
+<td>LIFESTREAM-Export importieren</td>
+<td>Einfach</td>
+</tr>
+<tr>
+<td>Weekly Report</td>
+<td>Wöchentliche Zusammenfassung als Share-Image</td>
+<td>Mittel</td>
+</tr>
+<tr>
+<td>Social Features</td>
+<td>Leaderboard mit Freunden (optional)</td>
+<td>Aufwändig</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+<h3 id="die-wichtigsten-lektionen-aus-dieser-evolution">Die wichtigsten
+Lektionen aus dieser Evolution:</h3>
+<ol type="1">
+<li><p><strong>Modularität schlägt Monolithen.</strong> Kleine Dateien
+mit klarer Aufgabe sind immer besser als eine große Datei.</p></li>
+<li><p><strong>Typsicherheit ist kein Overhead.</strong> TypeScript
+fängt Fehler ab, bevor sie den User erreichen.</p></li>
+<li><p><strong>Persistenz muss robust sein.</strong> localStorage ist
+ein Prototyp-Tool. Für echte Apps: IndexedDB.</p></li>
+<li><p><strong>Mobile-first ist eine Denkweise.</strong> Du designst für
+den kleinsten Screen zuerst, nicht als Nachgedanke.</p></li>
+<li><p><strong>Automatisierung spart Zeit.</strong> Ein
+Push-to-Deploy-Workflow zahlt sich ab dem zweiten Deployment
+aus.</p></li>
+<li><p><strong>Gute Ideen erkennen.</strong> LIFESTREAM hatte viele gute
+Konzepte. Die Kunst ist, sie in eine bessere Architektur zu
+überführen.</p></li>
+<li><p><strong>Streaks müssen echt sein.</strong> Gamification
+funktioniert nur, wenn die Mechanik ehrlich ist.</p></li>
+<li><p><strong>Code ist Kommunikation.</strong> Gut strukturierter Code
+erklärt sich selbst. Schlecht strukturierter Code braucht Kommentare —
+und wird trotzdem missverstanden.</p></li>
+</ol>
+<hr />
+<p><em>FocusFlow v1.0 — Mai 2026</em> <em>Gebaut als
+Referenzimplementation für den S7-Informatikkurs, European School
+Karlsruhe</em></p>
+</body>
+</html>
